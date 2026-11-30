@@ -5,7 +5,8 @@ export type IconName =
   | 'quote'
   | 'home'
   | 'phone'
-  | 'mail';
+  | 'mail'
+  | 'pin';
 
 interface Props {
   name: IconName;
@@ -24,6 +25,7 @@ const { name, class: className = 'h-6 w-6' } = Astro.props;
       </g>
     )
   }
+  {name === 'pin' && <path fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round" d="M24 44s14-13.5 14-24a14 14 0 1 0-28 0c0 10.5 14 24 14 24zm0-18a6 6 0 1 0 0-12 6 6 0 0 0 0 12z" />}
   {name === 'home' && <path fill="currentColor" d="M24 6L3 24h6v18h11V31h8v11h11V24h6L36 15V8h-5v3z" />}
   {
     name === 'phone' && (

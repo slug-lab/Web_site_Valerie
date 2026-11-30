@@ -22,9 +22,13 @@
   --color-cream: #f6f3ee; /* ivoire principal : fond général */
   --color-ivory: #fffdf5; /* ivoire complémentaire : cartes, blocs de contact, encadrés */
   --color-sage: #9fa798; /* vert sauge décoratif : grands aplats */
+  --color-sage-deep: #8e9786; /* sauge légèrement foncé : aplats portant du texte blanc (contraste ≈ 3:1) */
   --color-olive: #6e7965; /* vert des encadrés : boutons, accents */
   --color-olive-dark: #545c4d; /* vert foncé : titres, textes, pictos */
   --color-gold: #c0a380; /* beige / taupe doré : filets, pastilles, ornements */
+  --color-taupe: #b4917e; /* taupe rosé des accordéons (Résidences secondaires), repris de la maquette du 30/11 */
+  --color-gold-text: #86663f; /* beige doré foncé : liens et textes dorés à faire ressortir (contraste ≈ 5:1 sur l'ivoire) */
+  --color-gold-deep: #b28e63; /* beige légèrement foncé : bandeaux de prix en texte blanc (contraste ≈ 3:1) */
   --color-ink: #545c4d;
   --color-grey-card: #ececec; /* cartes d'avis */
 

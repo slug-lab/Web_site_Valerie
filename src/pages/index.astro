@@ -6,90 +6,127 @@ import Divider from '../components/Divider.astro';
 import Testimonials from '../components/Testimonials.astro';
 import { site } from '../data/site';
 
+// Fiche d'identité pour Google (Schema.org), invisible pour les visiteurs.
+// Communes : même liste que la page Notre territoire (src/pages/notre-territoire.astro), à tenir à jour ensemble.
+const communesDesservies = [
+  'Meyrargues', 'Venelles', 'Aix-en-Provence', 'Puyricard', 'Le Puy-Sainte-Réparade',
+  'Pertuis', 'Lourmarin', 'Peyrolles-en-Provence', 'Jouques', 'Éguilles',
+];
+// Prestations : mêmes intitulés que la page Prestations & tarifs (tarifs sur devis, aucun prix indiqué).
+const prestations = [
+  'Préparation de la maison',
+  'Accompagnement des séjours voyageurs',
+  'Remise en état après la location',
+];
+const siteUrl = Astro.site?.toString() ?? 'https://www.maisonclovali.fr/';
 const localBusiness = {
   '@context': 'https://schema.org',
   '@type': 'LocalBusiness',
+  '@id': `${siteUrl}#entreprise`,
   name: site.name,
   description: site.description,
-  url: Astro.site?.toString(),
+  url: siteUrl,
+  logo: new URL('/images/logo-maison-clovali.png', siteUrl).toString(),
+  image: new URL('/images/accueil-mas.webp', siteUrl).toString(),
   telephone: site.phoneHref,
   email: site.email,
-  address: { '@type': 'PostalAddress', addressLocality: site.town, postalCode: '13650', addressCountry: 'FR' },
-  areaServed: ['Meyrargues', 'Aix-en-Provence', 'Pertuis', 'Luberon'],
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: site.town,
+    postalCode: '13650',
+    addressRegion: 'Provence-Alpes-Côte d’Azur',
+    addressCountry: 'FR',
+  },
+  areaServed: communesDesservies.map((name) => ({ '@type': 'City', name })),
+  founder: { '@type': 'Person', name: 'Valérie Deron', jobTitle: 'Dirigeante' },
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: 'Prestations de conciergerie',
+    itemListElement: prestations.map((name) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name },
+    })),
+  },
 };
 
-// Bord gauche de la photo : arc d'ellipse, plus un voile clair légèrement décalé (p. 1 du PDF).
-const photoClip = 'ellipse(95% 160% at 95% 100%)';
-const veilClip = 'ellipse(100% 160% at 97% 100%)';
+// Séparation texte / photo (30/11/2026) : courbe relevée point par point sur la capture de référence de la cliente.
+// Tracés en unités « % de la hauteur de la section » (viewBox 26 × 100) : le calque garde ses proportions quelle que soit
+// la largeur de l'écran (sa largeur suit sa hauteur), la photo n'est ni découpée ni déformée.
+const courbeVoile = 'M21.31,0.00 C21.03,0.70 20.13,2.87 19.59,4.21 C19.05,5.56 18.51,6.77 18.06,8.05 C17.61,9.32 17.29,10.60 16.91,11.88 C16.53,13.15 16.11,14.43 15.76,15.71 C15.41,16.99 15.12,18.26 14.80,19.54 C14.48,20.82 14.13,22.09 13.84,23.37 C13.56,24.65 13.33,25.93 13.08,27.20 C12.82,28.48 12.53,29.76 12.31,31.03 C12.09,32.31 11.93,33.59 11.74,34.87 C11.54,36.14 11.39,36.78 11.16,38.70 C10.94,40.61 10.62,43.81 10.40,46.36 C10.17,48.91 10.01,51.47 9.82,54.02 C9.63,56.58 9.50,59.13 9.25,61.69 C8.99,64.24 8.64,66.79 8.29,69.35 C7.94,71.90 7.59,74.46 7.14,77.01 C6.69,79.57 6.18,82.12 5.61,84.67 C5.03,87.23 4.42,89.78 3.69,92.34 C2.96,94.89 1.62,98.72 1.20,100.00';
+const courbePhoto = 'M24.01,0.00 C23.72,0.70 22.80,2.87 22.24,4.21 C21.68,5.56 21.12,6.77 20.66,8.05 C20.20,9.32 19.86,10.60 19.46,11.88 C19.07,13.15 18.64,14.43 18.27,15.71 C17.90,16.99 17.60,18.26 17.26,19.54 C16.93,20.82 16.56,22.09 16.26,23.37 C15.96,24.65 15.72,25.93 15.45,27.20 C15.18,28.48 14.87,29.76 14.63,31.03 C14.40,32.31 14.22,33.59 14.01,34.87 C13.81,36.14 13.64,36.78 13.39,38.70 C13.14,40.61 12.79,43.81 12.53,46.36 C12.28,48.91 12.09,51.47 11.86,54.02 C11.64,56.58 11.48,59.13 11.20,61.69 C10.91,64.24 10.53,66.79 10.15,69.35 C9.76,71.90 9.38,74.46 8.90,77.01 C8.42,79.57 7.88,82.12 7.28,84.67 C6.67,87.23 6.03,89.78 5.27,92.34 C4.50,94.89 3.12,98.72 2.69,100.00';
 ---
 
-<BaseLayout title="Maison Clovali">
+<BaseLayout title="Maison Clovali" seoTitle="Conciergerie privée Aix-en-Provence">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(localBusiness)} />
 
   <!-- Hero : colonne texte sur fond ivoire, photo à droite détourée par une courbe -->
-  <section class="relative grid nav:min-h-[686px] nav:grid-cols-[49fr_51fr]">
-    <div class="relative z-10 flex flex-col items-center px-4 pb-10 pt-8 text-center sm:px-6 nav:pb-4 nav:pl-[30px] nav:pr-0 nav:pt-[34px]">
+  <section class="relative grid nav:min-h-[max(620px,calc(100svh-82px))] nav:grid-cols-[46fr_54fr] wide:grid-cols-[43fr_57fr] min-[1680px]:grid-cols-[40fr_60fr]">
+    <div class="relative z-10 flex min-w-0 flex-col items-center px-4 pb-10 pt-8 text-center sm:px-6 nav:pb-4 nav:pl-[20px] nav:pr-0 nav:pt-[22px] 2xl:pt-[34px]">
       <h1 class="font-serif text-[3rem] font-normal uppercase leading-[1.45] text-olive-dark sm:text-[3.6rem] nav:text-[3.65rem] nav:leading-[1.38]">
         Maison<br />Clovali
       </h1>
-      <Divider class="-mt-1 w-full max-w-[316px]" sprigClass="h-10 w-16" lineClass="h-px bg-olive-dark" />
-      <p class="mt-1 max-w-[380px] font-serif text-[1.5rem] italic leading-[1.25] text-olive-dark sm:text-[1.65rem]">
-        L’art de veiller sur votre maison, en toute sérénité.
+      <Divider class="-mt-1 w-full max-w-[380px] wide:max-w-[440px]" sprigClass="h-10 w-16" lineClass="h-px bg-olive-dark" />
+      <p class="mt-1 max-w-[380px] font-serif text-[1.5rem] italic leading-[1.25] text-olive-dark sm:text-[1.65rem] nav:max-w-[460px] nav:text-[1.85rem] wide:text-[2.05rem]">
+        L’art de veiller sur votre maison,<br /> en toute sérénité.
       </p>
-      <p class="mt-4 max-w-[420px] text-[1rem] leading-[1.4] text-olive-dark sm:text-[1.05rem]">
-        Conciergerie privée dédiée aux locations saisonnières &amp; à l’intendance de résidences secondaires.
+      <p class="mt-4 max-w-[420px] text-[1rem] leading-[1.4] text-olive-dark sm:text-[1.05rem] nav:max-w-[500px] nav:text-[1.15rem] wide:max-w-[540px] wide:text-[1.25rem]">
+        Conciergerie privée et intendance de maisons autour d’Aix-en-Provence et du Sud Luberon.
       </p>
       <span class="mt-5 block h-px w-[106px] bg-olive-dark/80" aria-hidden="true"></span>
 
-      <ul class="mt-5 grid w-full max-w-[600px] gap-5 text-left text-[0.85rem] leading-[1.4] text-olive-dark sm:grid-cols-2 sm:gap-8 nav:max-w-none nav:pl-[10px]">
+      <!-- 30/11/2026 : icônes à la même hauteur dans un cadre de même largeur, écart entre les deux blocs augmenté ;
+           Locations saisonnières à gauche (activité principale), Résidences secondaires à droite -->
+      <ul class="mx-auto mt-5 grid w-fit max-w-full nav:mx-0 gap-5 text-left text-[0.85rem] leading-[1.4] text-olive-dark sm:grid-cols-[auto_auto] sm:gap-x-12 nav:max-w-none nav:gap-x-12 wide:gap-x-14 min-[1600px]:gap-x-16 min-[1600px]:text-[1.02rem]">
         <li class="flex items-start gap-3">
-          <img src="/images/atout-residences.png" alt="" class="mt-1 h-[43px] w-[46px] shrink-0" width="46" height="43" />
+          <span class="mt-1 flex w-[50px] shrink-0 justify-center wide:w-[56px]"><img src="/images/atout-locations-recadre.png" alt="" class="h-[50px] w-auto wide:h-[57px]" width="47" height="55" /></span>
           <p>
-            <strong class="block font-semibold">Résidences secondaires</strong>
-            Suivi, entretien et préparation<br class="hidden sm:inline" /> de votre propriété.
+            <strong class="block font-semibold">Locations saisonnières</strong>
+            <span class="block sm:whitespace-nowrap">Des séjours préparés avec soin,<br class="hidden sm:inline" /> des voyageurs bien accueillis.</span><a href="/location-saisonniere/" class="mt-1.5 inline-block font-semibold text-gold-text underline decoration-gold decoration-1 underline-offset-4 hover:text-olive-dark">En savoir plus<span class="sr-only"> sur la location saisonnière</span> →</a>
           </p>
         </li>
         <li class="flex items-start gap-3">
-          <img src="/images/atout-locations.png" alt="" class="h-[52px] w-[56px] shrink-0" width="83" height="77" />
+          <span class="mt-1 flex w-[50px] shrink-0 justify-center wide:w-[56px]"><img src="/images/atout-residences.png" alt="" class="h-[44px] w-auto wide:h-[50px]" width="46" height="43" /></span>
           <p>
-            <strong class="block font-semibold">Locations saisonnières</strong>
-            Accompagnement opérationnel et<br class="hidden sm:inline" /> coordination des prestations.
+            <strong class="block font-semibold">Résidences secondaires</strong>
+            <span class="block sm:whitespace-nowrap">Votre maison surveillée, entretenue<br class="hidden sm:inline" /> et prête à vous accueillir.</span><a href="/residences-secondaires/" class="mt-1.5 inline-block font-semibold text-gold-text underline decoration-gold decoration-1 underline-offset-4 hover:text-olive-dark">En savoir plus<span class="sr-only"> sur les résidences secondaires</span> →</a>
           </p>
         </li>
       </ul>
 
-      <div class="mt-8 flex w-full max-w-[290px] flex-col gap-4 nav:mt-[38px] nav:-translate-x-[12px]">
-        <Button href="/notre-accompagnement/" class="min-h-[62px] px-4 text-[1.05rem] md:text-[1.1rem]">Découvrez notre accompagnement</Button>
-        <Button href="/contact/" variant="secondary" class="min-h-[62px] px-2 text-[1.05rem] md:text-[1.1rem]">Échanger sur votre projet</Button>
+      <!-- Un seul appel à l'action (30/11/2026) : l'ancien bouton « Découvrez notre accompagnement » est supprimé -->
+      <div class="mt-10 flex w-full max-w-[320px] flex-col items-center gap-3 nav:mt-[18px] 2xl:mt-[44px]">
+        <p class="font-serif text-[1.35rem] italic leading-tight text-olive-dark md:text-[1.4rem] wide:text-[1.5rem]">Une question, un projet&nbsp;?<br /> Parlons-en ensemble.</p>
+        <Button href="/contact/" class="min-h-[62px] w-full max-w-[290px] px-2 text-[1.05rem] md:text-[1.1rem]">Échanger sur votre projet</Button>
       </div>
     </div>
 
     <div class="relative h-72 sm:h-96 nav:h-auto">
       <img
         src="/images/accueil-mas.webp"
-        alt=""
-        aria-hidden="true"
-        class="absolute inset-0 hidden h-full w-full object-cover opacity-35 nav:block"
-        style={`clip-path: ${veilClip}`}
-        width="766"
-        height="691"
-      />
-      <img
-        src="/images/accueil-mas.webp"
         alt="Mas provençal en pierre aux volets bleus, piscine et jardin arboré"
-        class="absolute inset-0 h-full w-full object-cover object-[60%_50%] nav:[clip-path:var(--clip)]"
-        style={`--clip: ${photoClip}`}
+        class="absolute inset-0 h-full w-full object-cover object-[60%_50%]"
         width="766"
         height="691"
         fetchpriority="high"
       />
+      <!-- Calque ivoire posé sur le bord gauche de la photo : panneau plein + liseré translucide (voile) -->
+      <svg
+        class="pointer-events-none absolute -left-px top-0 hidden aspect-[26/100] h-full nav:block"
+        viewBox="0 0 26 100"
+        preserveAspectRatio="xMinYMin meet"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path d={`${courbePhoto} L-1,100 L-1,0 Z`} fill="#f6f3ee" fill-opacity="0.62" />
+        <path d={`${courbeVoile} L-1,100 L-1,0 Z`} fill="#f6f3ee" />
+      </svg>
     </div>
   </section>
 
   <!-- Bienvenue (p. 2) -->
   <section class="container-site py-12 text-center nav:pb-[54px] nav:pt-[58px]" aria-labelledby="bienvenue-title">
     <h2 id="bienvenue-title" class="font-serif text-[2rem] font-normal italic text-olive-dark md:text-[2.15rem]">
-      Bienvenue chez Maison CLOVALI
+      Votre conciergerie privée près d’Aix-en-Provence
     </h2>
     <div class="mx-auto mt-8 max-w-[1150px] space-y-6 text-[1.02rem] leading-[1.5] text-olive-dark md:text-[1.17rem]">
       <p>
@@ -98,7 +135,7 @@ const veilClip = 'ellipse(100% 160% at 97% 100%)';
       </p>
       <p>
         Nous accompagnons les propriétaires qui souhaitent valoriser leur propriété tout en se libérant des contraintes du
-        quotidien. De l’accueil des voyageurs à la coordination des intervenants, en passant par le suivi de votre
+        quotidien.<br class="hidden md:inline" /> De l’accueil des voyageurs à la coordination des intervenants, en passant par le suivi de votre
         résidence tout au long de l’année, nous veillons à chaque détail avec exigence, discrétion et bienveillance.
         <br />
         Parce que chaque maison a son histoire, nous privilégions une relation de confiance, un accompagnement
@@ -119,7 +156,7 @@ const veilClip = 'ellipse(100% 160% at 97% 100%)';
         loading="lazy"
       />
     </div>
-    <div class="flex flex-col items-center bg-sage px-6 py-6 text-center text-white md:px-10 md:py-[18px]">
+    <div class="flex flex-col items-center bg-sage-deep px-6 py-6 text-center text-white md:px-10 md:py-[18px]">
       <h2 id="proprietaire-title" class="font-sans text-[1.7rem] font-normal uppercase leading-tight md:text-[2.15rem]">
         Vous êtes propriétaire&nbsp;?
       </h2>

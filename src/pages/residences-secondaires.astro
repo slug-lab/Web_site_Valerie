@@ -1,0 +1,96 @@
+---
+// Page créée le 30/11/2026 (menu « Notre accompagnement » › Résidences secondaires).
+// « Pendant vos absences » : liste fournie par la cliente. « Intendance annuelle » retirée le 30/11/2026 à la demande
+// de la cliente (doublon avec « Pendant vos absences »). Introduction, « Pour une arrivée sereine » et encart location :
+// premier jet à valider par la cliente. Tarifs sur devis (choix de la cliente, 30/11/2026).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import ContactStrip from '../components/ContactStrip.astro';
+import Divider from '../components/Divider.astro';
+import Accordion from '../components/Accordion.astro';
+
+const missions = [
+  {
+    title: 'Pendant vos absences',
+    items: [
+      'Visite mensuelle ou bimensuelle',
+      'Aération du logement',
+      'Relevé des compteurs et du courrier',
+      'Contrôle de l’humidité, ouverture des fenêtres',
+      'Rapport photo après chaque passage',
+      'Coordination des prestataires (travaux, maintenance…)',
+    ],
+  },
+  {
+    title: 'Pour une arrivée sereine',
+    items: [
+      'Ouverture et aération de la maison',
+      'Ménage et préparation du linge de maison',
+      'Mise en route du chauffage ou de la climatisation',
+      'Vérification du bon fonctionnement des équipements',
+    ],
+  },
+];
+---
+
+<BaseLayout
+  title="Résidences secondaires"
+  seoTitle="Intendance de résidence secondaire Aix et Luberon"
+  description="Visites pendant vos absences, rapport photo, préparation avant votre arrivée, sur devis : Maison Clovali veille sur votre résidence secondaire autour d’Aix-en-Provence et du sud Luberon."
+>
+  <section class="grid gap-8 px-4 pt-6 sm:px-6 nav:grid-cols-[minmax(0,1fr)_minmax(440px,38%)] nav:gap-[24px] 2xl:grid-cols-[minmax(0,1fr)_minmax(440px,50%)] nav:pl-[56px] nav:pr-0 nav:pt-[4px]">
+    <div class="nav:pt-[56px]">
+      <h1 class="font-serif text-[1.6rem] font-normal uppercase leading-tight text-olive-dark sm:text-[2rem] md:text-[2.4rem]">
+        Résidences secondaires
+      </h1>
+      <p class="mt-2 font-sans text-[1.05rem] uppercase tracking-[0.1em] text-olive-dark md:text-[1.2rem]">
+        Votre maison entre de bonnes mains, toute l’année
+      </p>
+      <Divider class="mt-5 w-full max-w-[700px]" sprigClass="h-9 w-14" />
+      <p class="mt-7 max-w-[860px] text-[1.08rem] leading-[1.6] text-olive-dark md:text-[1.25rem]">
+        Lorsque vous êtes loin de votre maison en Provence, nous veillons sur elle comme si elle était la nôtre. Visites
+        régulières, comptes rendus en photos, préparation avant votre retour&nbsp;: vous retrouvez une maison entretenue et
+        prête à vous accueillir.
+      </p>
+    </div>
+    <!-- 30/11/2026 : la photo occupe toute la hauteur du bloc texte et s'élargit vers la gauche (moins de vide) -->
+    <div class="relative nav:min-h-[360px]">
+      <img
+        src="/images/prestation-intendance.webp"
+        alt="Trousseau de clés posé sur un muret en pierre près d’une porte aux volets clairs, jardin entretenu en arrière-plan"
+        class="aspect-[368/248] w-full object-cover nav:absolute nav:inset-0 nav:aspect-auto nav:h-full nav:object-[50%_88%] [mask-image:linear-gradient(to_right,transparent_0%,rgba(0,0,0,0.05)_6%,rgba(0,0,0,0.16)_12%,rgba(0,0,0,0.32)_18%,rgba(0,0,0,0.52)_26%,rgba(0,0,0,0.72)_34%,rgba(0,0,0,0.88)_42%,rgba(0,0,0,0.97)_50%,black_55%)]"
+        width="1200"
+        height="800"
+      />
+    </div>
+  </section>
+
+  <section class="mx-auto mt-12 max-w-[900px] px-4 sm:px-6 nav:mt-[56px]" aria-labelledby="missions-title">
+    <h2 id="missions-title" class="text-center font-serif text-[1.6rem] font-normal uppercase leading-tight text-olive-dark md:text-[1.9rem]">
+      Nos missions
+    </h2>
+    <Divider class="mx-auto mt-2 w-full max-w-[520px]" sprigClass="h-8 w-12" />
+
+    <Accordion items={missions} class="mt-6" />
+    <!-- Message tarifs résidences secondaires validé par la cliente le 30/11/2026 (combinaison A + C) -->
+    <p class="mx-auto mt-8 max-w-[900px] text-center font-serif text-[1.3rem] italic leading-snug text-olive-dark md:text-[1.45rem]">
+      <span class="block [text-wrap:balance]">Un nombre de visites de contrôle par mois, défini ensemble après la visite de votre maison&nbsp;: vous connaissez à l’avance le prix de vos visites.</span>
+      <span class="mt-2 block [text-wrap:balance]">Seuls les déplacements supplémentaires liés à un imprévu peuvent s’ajouter&nbsp;: nous vous prévenons avant, sauf urgence pour protéger votre maison.</span>
+    </p>
+
+    <aside class="mt-10 rounded-[18px] bg-ivory px-6 py-6 text-center shadow-[0_6px_24px_rgba(84,92,77,0.12)]">
+      <h2 class="font-sans text-[1.1rem] font-semibold uppercase tracking-[0.06em] text-olive-dark">Vous souhaitez aussi louer votre maison&nbsp;?</h2>
+      <p class="mx-auto mt-2 max-w-[620px] text-[1.05rem] leading-[1.5] text-olive-dark">
+        Nous accompagnons également les séjours de vos voyageurs&nbsp;: accueil et départ, ménage et gestion du linge, assistance
+        pendant le séjour.
+      </p>
+      <a
+        href="/location-saisonniere/"
+        class="mt-3 inline-block font-sans text-[0.98rem] font-semibold uppercase tracking-[0.04em] text-gold-text underline decoration-gold decoration-1 underline-offset-[6px] hover:text-olive-dark"
+      >
+        Découvrir la location saisonnière →
+      </a>
+    </aside>
+  </section>
+
+  <ContactStrip class="mx-4 mb-10 mt-12 sm:mx-auto sm:max-w-[620px]" />
+</BaseLayout>

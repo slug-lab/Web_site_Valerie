@@ -1,6 +1,6 @@
 # Maison Clovali — site vitrine
 
-Site de **Maison Clovali**, conciergerie privée à Meyrargues (Provence) : gestion de locations saisonnières haut de gamme et intendance de résidences secondaires, autour d'Aix-en-Provence et du Luberon.
+Site de **Maison Clovali**, conciergerie privée à Meyrargues (Provence) : accompagnement des locations saisonnières et intendance de résidences secondaires, autour d'Aix-en-Provence et du Sud Luberon.
 
 ## Stack
 
@@ -21,7 +21,9 @@ npm run build      # génère le site dans dist/
 npm run preview    # prévisualise le build
 ```
 
-> L'envoi du formulaire nécessite une clé Web3Forms valide dans `src/data/site.ts` (voir `docs/MISE_EN_PRODUCTION.md`).
+> La clé Web3Forms est renseignée dans `src/data/site.ts` depuis le 30/11/2026 (voir `docs/MODIFICATIONS_30-11-2026.md`).
+
+Les anciennes adresses `/notre-accompagnement/`, `/nos-engagements/`, `/prestations-et-tarifs/` et `/formules-et-tarifs/` sont redirigées en 301 (`public/.htaccess`). Historique des changements : `docs/MODIFICATIONS_*.md`.
 
 ## Pages
 
@@ -29,10 +31,10 @@ npm run preview    # prévisualise le build
 |---|---|
 | `/` | `src/pages/index.astro` |
 | `/a-propos/` | `src/pages/a-propos.astro` |
-| `/notre-accompagnement/` (dont la section `#engagements`) | `src/pages/notre-accompagnement.astro` |
-| `/prestations-et-tarifs/` | `src/pages/prestations-et-tarifs.astro` |
+| `/location-saisonniere/` (menu « Notre accompagnement ») | `src/pages/location-saisonniere.astro` |
+| `/residences-secondaires/` (menu « Notre accompagnement ») | `src/pages/residences-secondaires.astro` |
 | `/notre-territoire/` (hors menu) | `src/pages/notre-territoire.astro` |
-| `/blog/` et `/blog/<article>/` | `src/pages/blog/index.astro`, `src/pages/blog/[slug].astro` (contenus dans `src/data/blog.ts`) |
+| `/blog/` et `/blog/<article>/` (menu « Actualités ») | `src/pages/blog/index.astro`, `src/pages/blog/[slug].astro` (contenus dans `src/data/blog.ts`) |
 | `/contact/` | `src/pages/contact.astro` |
 | `/mentions-legales/`, `/merci/`, `/404` | pages utilitaires |
 

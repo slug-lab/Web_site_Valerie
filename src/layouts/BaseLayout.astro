@@ -5,14 +5,35 @@ import Footer from '../components/Footer.astro';
 import { site } from '../data/site';
 
 interface Props {
+  // Nom court de la page (fil d'Ariane, onglet si seoTitle est absent).
   title: string;
+  // Titre affiché dans les résultats Google et l'onglet du navigateur, suivi de « | Maison Clovali ».
+  seoTitle?: string;
   description?: string;
   image?: string;
 }
-const { title, description = site.description, image = '/images/accueil-mas.webp' } = Astro.props;
-const fullTitle = title === site.name ? `${site.name} — Conciergerie privée en Provence` : `${title} | ${site.name}`;
+const { title, seoTitle, description = site.description, image = '/images/accueil-mas.webp' } = Astro.props;
+const fullTitle = seoTitle
+  ? `${seoTitle} | ${site.name}`
+  : title === site.name
+    ? `${site.name} — Conciergerie privée en Provence`
+    : `${title} | ${site.name}`;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL(image, Astro.site);
+
+// Fil d'Ariane pour Google (Schema.org), invisible pour les visiteurs : Accueil › (Actualités ›) page.
+const path = Astro.url.pathname;
+const isUtility = path === '/' || path.startsWith('/404') || path.startsWith('/merci');
+const crumbs = [{ name: 'Accueil', url: new URL('/', Astro.site).toString() }];
+if (path.startsWith('/blog/') && path !== '/blog/') crumbs.push({ name: 'Actualités', url: new URL('/blog/', Astro.site).toString() });
+crumbs.push({ name: title, url: canonical.toString() });
+const breadcrumbLd = isUtility
+  ? null
+  : {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: crumbs.map((c, i) => ({ '@type': 'ListItem', position: i + 1, name: c.name, item: c.url })),
+    };
 ---
 
 <!doctype html>
@@ -34,6 +55,7 @@ const ogImage = new URL(image, Astro.site);
     <meta property="og:url" content={canonical} />
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
+    {breadcrumbLd && <script type="application/ld+json" set:html={JSON.stringify(breadcrumbLd)} />}
     <slot name="head" />
   </head>
   <body class="flex min-h-screen flex-col">

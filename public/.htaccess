@@ -52,8 +52,12 @@ AddCharset UTF-8 .html .css .js .xml .txt
 # Anciennes adresses (refonte du 22/11/2026)
 # ---------------------------------------------------------------------------
 <IfModule mod_rewrite.c>
-  RewriteRule ^formules-et-tarifs/?$ /prestations-et-tarifs/ [R=301,L]
-  RewriteRule ^nos-engagements/?$ /notre-accompagnement/#engagements [R=301,L,NE]
+  # 30/11/2026 : page Prestations & tarifs supprimée, prestations intégrées à la page Location saisonnière.
+  RewriteRule ^formules-et-tarifs/?$ /location-saisonniere/#prestations [R=301,L,NE]
+  RewriteRule ^prestations-et-tarifs/?$ /location-saisonniere/#prestations [R=301,L,NE]
+  # 30/11/2026 : l'ancienne page Notre accompagnement est supprimée, ses adresses renvoient vers Résidences secondaires.
+  RewriteRule ^nos-engagements/?$ /residences-secondaires/ [R=301,L]
+  RewriteRule ^notre-accompagnement/?$ /residences-secondaires/ [R=301,L]
 </IfModule>
 
 # ---------------------------------------------------------------------------

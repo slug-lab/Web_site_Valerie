@@ -6,11 +6,19 @@ import Divider from '../components/Divider.astro';
 import Icon from '../components/Icon.astro';
 import Sprig from '../components/Sprig.astro';
 import { site } from '../data/site';
+
+// « Et ensuite ? » : ce qui se passe après l'envoi d'une demande (mêmes étapes que la page Location saisonnière).
+const nextSteps = [
+  { title: 'Premier échange', text: 'sous 48 h' },
+  { title: 'Visite de votre maison', text: '' },
+  { title: 'Proposition sur mesure', text: '' },
+];
 ---
 
 <BaseLayout
   title="Contact"
-  description="Parlons de votre projet : contactez Maison Clovali, conciergerie privée à Meyrargues, au 07 85 74 25 96, par e-mail ou via le formulaire."
+  seoTitle="Contact conciergerie à Meyrargues"
+  description="Parlons de votre projet : contactez Maison Clovali, conciergerie privée à Meyrargues, au 07 85 74 25 96 ou via le formulaire. Réponse sous 48 h."
 >
   <div class="grid nav:grid-cols-[312px_minmax(0,1fr)]">
     <div class="relative hidden nav:mt-[26px] nav:block">
@@ -20,46 +28,76 @@ import { site } from '../data/site';
     <div class="px-4 pb-10 sm:px-6 nav:pb-[26px] nav:pl-[27px] nav:pr-[34px]">
       <header class="pt-8 text-center nav:pt-[22px]">
         <h1 class="font-serif text-[1.9rem] font-normal uppercase tracking-[0.14em] text-olive-dark md:text-[2.2rem]">Parlons de votre projet</h1>
-        <Divider class="mx-auto -mt-1 w-full max-w-[750px]" sprigClass="h-9 w-14" />
+        <Divider class="mx-auto -mt-1 w-full max-w-[820px]" sprigClass="h-9 w-14" />
         <p class="mt-2 font-sans text-[1.05rem] uppercase tracking-[0.1em] text-olive-dark md:text-[1.3rem]">
           Nous sommes à votre écoute pour vous accompagner
         </p>
       </header>
 
-      <div class="mt-6 grid gap-6 lg:grid-cols-[334fr_627fr] lg:gap-[32px] nav:mt-[20px]">
-        <aside class="flex flex-col rounded-[14px] bg-sage px-6 py-7 text-white shadow-[0_4px_14px_rgba(84,92,77,0.18)] sm:px-[26px]" aria-labelledby="direct-title">
-          <h2 id="direct-title" class="text-center font-sans text-[1.15rem] font-medium uppercase leading-snug tracking-[0.1em] md:text-[1.2rem]">
+      <div class="mt-6 grid gap-6 lg:grid-cols-[minmax(0,min(430px,33%))_minmax(0,1fr)] lg:gap-[56px] wide:gap-[64px] nav:mt-[20px]">
+        <!-- Colonne gauche : encart compact + « Et ensuite ? » (30/11/2026) -->
+        <div class="flex flex-col gap-6 lg:gap-[18px]">
+        <aside class="flex flex-col rounded-[14px] bg-sage-deep px-6 py-6 text-white shadow-[0_4px_14px_rgba(84,92,77,0.18)] sm:px-[26px]" aria-labelledby="direct-title">
+          <h2 id="direct-title" class="text-center font-sans text-[1.05rem] font-medium uppercase leading-snug tracking-[0.1em] md:text-[1.1rem]">
             Vous préférez nous joindre directement&nbsp;?
           </h2>
-          <div class="mx-auto mt-6 flex w-full max-w-[282px] items-center gap-4" aria-hidden="true">
+          <div class="mx-auto mt-4 flex w-full max-w-[300px] items-center gap-4" aria-hidden="true">
             <span class="h-px flex-1 bg-white/80"></span>
-            <Sprig class="h-7 w-10 brightness-0 invert" />
+            <Sprig class="h-6 w-9 brightness-0 invert" />
             <span class="h-px flex-1 bg-white/80"></span>
           </div>
-          <p class="mt-6 text-center text-[1.1rem] leading-[1.45]">
+          <p class="mt-4 text-center text-[1rem] leading-[1.45]">
             Nous sommes à votre disposition pour répondre à vos questions et échanger sur votre projet
           </p>
-          <span class="mx-auto mt-6 block h-px w-[110px] bg-white/80" aria-hidden="true"></span>
-          <address class="mt-8 space-y-6 not-italic">
+          <span class="mx-auto mt-4 block h-px w-[110px] bg-white/80" aria-hidden="true"></span>
+          <!-- 30/11/2026 : encart allégé (textes et icônes un peu plus petits) -->
+          <address class="mx-auto mt-5 w-fit max-w-full space-y-3 not-italic">
             <p class="flex items-center gap-5">
-              <Icon name="home" class="h-8 w-8 shrink-0" />
-              <span class="text-[1.1rem] leading-tight">{site.name}<br /><span class="text-base">{site.town}</span></span>
+              <Icon name="home" class="h-7 w-7 shrink-0" />
+              <span class="text-[1.1rem] leading-tight">{site.name}<br /><span class="text-[0.98rem]">{site.town}</span></span>
             </p>
             <p class="flex items-center gap-5">
-              <Icon name="phone" class="h-8 w-8 shrink-0" />
-              <a href={`tel:${site.phoneHref}`} class="text-[1.15rem] hover:underline">{site.phone}</a>
+              <Icon name="phone" class="h-7 w-7 shrink-0" />
+              <a href={`tel:${site.phoneHref}`} class="text-[1.18rem] hover:underline">{site.phone}</a>
             </p>
             <p class="flex items-center gap-5">
-              <Icon name="mail" class="h-8 w-8 shrink-0" />
-              <a href={`mailto:${site.email}`} class="break-all text-[1.1rem] underline underline-offset-2">{site.email}</a>
+              <Icon name="mail" class="h-7 w-7 shrink-0" />
+              <a href={`mailto:${site.email}`} class="break-all text-[1.08rem] underline underline-offset-2">{site.email}</a>
             </p>
           </address>
+          <!-- Zone d'intervention -->
+          <div class="mx-auto mt-5 w-full max-w-[300px] text-center">
+            <span class="mx-auto mb-4 block h-px w-[110px] bg-white/80" aria-hidden="true"></span>
+            <p class="flex items-center justify-center gap-3 text-[0.98rem] leading-snug">
+              <Icon name="pin" class="h-6 w-6 shrink-0" />
+              <span>Nord d’Aix-en-Provence<br />et sud Luberon</span>
+            </p>
+            <a href="/notre-territoire/" class="mt-3 inline-block font-sans text-[0.88rem] font-semibold uppercase tracking-[0.04em] underline decoration-white/70 underline-offset-[6px] hover:decoration-white">Voir notre territoire →</a>
+          </div>
         </aside>
 
-        <section class="rounded-2xl border border-olive-dark/10 bg-cream px-5 py-5 shadow-[0_6px_24px_rgba(84,92,77,0.15)] sm:px-[24px]" aria-labelledby="form-title">
+        <!-- Et ensuite ? Les 3 étapes après l'envoi d'une demande -->
+        <section class="flex flex-1 flex-col justify-center rounded-[14px] border border-olive-dark/15 bg-[#f7f1ed] px-6 py-4 sm:px-[26px]" aria-labelledby="ensuite-title">
+          <h2 id="ensuite-title" class="text-center font-sans text-[1.1rem] font-medium uppercase tracking-[0.1em] text-olive-dark">Et ensuite&nbsp;?</h2>
+          <ol class="mx-auto mt-3 w-fit space-y-2">
+            {
+              nextSteps.map((step, i) => (
+                <li class="flex items-center gap-4">
+                  <span class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-taupe font-serif text-[1.15rem] text-taupe" aria-hidden="true">{i + 1}</span>
+                  <span class="text-[1rem] leading-snug text-olive-dark">
+                    {step.title}{step.text && <span class="text-olive"> {step.text}</span>}
+                  </span>
+                </li>
+              ))
+            }
+          </ol>
+        </section>
+        </div>
+
+        <section class="rounded-2xl border border-olive-dark/15 bg-[#f7f1ed] px-5 py-5 shadow-[0_0_0_1px_rgba(255,255,255,0.7),0_0_34px_8px_rgba(84,92,77,0.20),0_10px_28px_rgba(84,92,77,0.16)] sm:px-[24px]" aria-labelledby="form-title">
           <h2 id="form-title" class="font-sans text-[1.25rem] font-medium uppercase tracking-[0.1em] text-olive-dark">Écrivez-nous</h2>
           <p class="mt-5 text-[1.1rem] leading-snug text-olive-dark md:text-[1.2rem]">
-            Remplissez le formulaire ci-dessous et nous reviendrons vers vous dans les meilleurs délais.
+            Remplissez le formulaire ci-dessous&nbsp;: nous vous répondons <strong class="font-semibold">sous 48&nbsp;h</strong>.
           </p>
           <ContactForm />
         </section>

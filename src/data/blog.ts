@@ -17,6 +17,9 @@ export interface BlogSection {
 export interface BlogPost {
   slug: string;
   title: string;
+  // Dates au format AAAA-MM-JJ, lues par Google (données structurées), non affichées sur la page.
+  datePublished: string;
+  dateModified?: string;
   // Titre de la carte sur /blog/ (la maquette ajoute « en Provence » au premier article).
   cardTitle: string;
   excerpt: string;
@@ -34,6 +37,7 @@ const p = (text: string, lead?: string): BlogBlock => ({ type: 'p', text, lead }
 export const posts: BlogPost[] = [
   {
     slug: 'reussir-sa-location-saisonniere',
+    datePublished: '2026-11-28',
     title: '5 conseils pour réussir sa location saisonnière',
     cardTitle: '5 conseils pour réussir sa location saisonnière en Provence',
     excerpt: 'De la préparation du bien à l’accueil des voyageurs, découvrez nos conseils pour une saison réussie.',
@@ -88,8 +92,9 @@ export const posts: BlogPost[] = [
   },
   {
     slug: 'avantages-conciergerie-proprietaires',
-    title: 'Faire appel à une conciergerie : quels avantages pour les propriétaires ?',
-    cardTitle: 'Faire appel à une conciergerie : quels avantages pour les propriétaires ?',
+    datePublished: '2026-11-28',
+    title: 'Faire appel à une conciergerie : quels avantages pour les propriétaires ?',
+    cardTitle: 'Faire appel à une conciergerie : quels avantages pour les propriétaires ?',
     excerpt: 'Gain de temps, tranquillité d’esprit et valorisation de votre bien : tour d’horizon des bénéfices.',
     standfirst:
       'Location saisonnière, résidence secondaire ou maison inoccupée : découvrez comment une conciergerie privée peut vous aider à préserver votre propriété et gagner en sérénité.',
@@ -140,6 +145,7 @@ export const posts: BlogPost[] = [
   {
     // Contenu juridique et fiscal fourni par la cliente : non certifié par la charte (§ 11), à ne pas réécrire sans sa validation.
     slug: 'obligations-location-saisonniere',
+    datePublished: '2026-11-28',
     title: 'Location saisonnière : les obligations essentielles des propriétaires',
     cardTitle: 'Location saisonnière : les obligations essentielles des propriétaires',
     excerpt:

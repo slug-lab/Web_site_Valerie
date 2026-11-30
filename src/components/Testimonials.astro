@@ -23,7 +23,7 @@ const reviews: { text: string; author: string; example?: boolean }[] = [
   {
     example: true,
     text: 'Réactivité remarquable : une fuite un dimanche soir, un artisan sur place le lendemain matin. Nos locataires n’ont rien remarqué.',
-    author: 'Propriétaires à Pertuis — Gestion des séjours saisonniers',
+    author: 'Propriétaires à Pertuis — Accompagnement des séjours voyageurs',
   },
 ];
 ---
@@ -40,7 +40,7 @@ const reviews: { text: string; author: string; example?: boolean }[] = [
     {
       reviews.map((review) => (
         <li class="h-full">
-          <figure class="flex h-full gap-4 bg-grey-card px-5 py-4">
+          <figure class="flex h-full gap-4 rounded-[14px] border border-olive-dark/10 bg-ivory px-5 py-4">
             <Icon name="quote" class="h-8 w-8 shrink-0 text-[#86866d]" />
             <div class="flex flex-1 flex-col">
               <blockquote class="text-[0.98rem] leading-snug text-[#3f3f3f]">

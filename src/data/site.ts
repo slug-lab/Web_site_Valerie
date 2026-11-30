@@ -8,17 +8,28 @@ export const site = {
   email: 'contact@maisonclovali.fr',
   town: 'Meyrargues',
   // Clé d'accès Web3Forms (formulaire de contact). Publique par conception : elle ne permet que d'envoyer
-  // des messages vers l'adresse associée. À obtenir sur https://web3forms.com avec contact@maisonclovali.fr.
-  web3formsKey: 'A_REMPLACER_PAR_LA_CLE_WEB3FORMS',
+  // des messages vers l'adresse associée. Créée le 30/11/2026 par Valérie sur https://web3forms.com
+  // (formulaire « Contact Maison Clovali », domaine maisonclovali.fr).
+  web3formsKey: '9026c1ad-a7d4-47fc-85cf-03a8eaa22eef',
 };
 
 // Menu de la référence du 22/11/2026 (6 entrées). « Formules » devient « Prestations » : la cliente ne propose
 // plus de formules mais des prestations à la carte (retour du 22/11). Notre territoire : lien depuis À propos et le pied de page.
-export const navItems = [
+// 30/11/2026 : « Notre accompagnement » devient un menu déroulant vers 2 pages. L'ancienne page /notre-accompagnement/
+// a été supprimée (ses textes sont archivés dans docs/ARCHIVE_PAGE_NOTRE_ACCOMPAGNEMENT.md).
+// 30/11/2026 : page Prestations & tarifs supprimée, prestations intégrées aux 2 pages (archive : docs/ARCHIVE_PAGE_PRESTATIONS_ET_TARIFS.md).
+export type NavItem = { label: string; href: string; children?: { label: string; href: string }[] };
+export const navItems: NavItem[] = [
   { label: 'Accueil', href: '/' },
   { label: 'À propos', href: '/a-propos/' },
-  { label: 'Notre accompagnement', href: '/notre-accompagnement/' },
-  { label: 'Prestations & tarifs', href: '/prestations-et-tarifs/' },
-  { label: 'Blog', href: '/blog/' },
+  {
+    label: 'Notre accompagnement',
+    href: '/location-saisonniere/',
+    children: [
+      { label: 'Location saisonnière', href: '/location-saisonniere/' },
+      { label: 'Résidences secondaires', href: '/residences-secondaires/' },
+    ],
+  },
+  { label: 'Actualités', href: '/blog/' },
   { label: 'Contact', href: '/contact/' },
 ];

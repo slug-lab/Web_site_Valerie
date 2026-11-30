@@ -4,7 +4,10 @@ import { navItems } from '../data/site';
 
 const normalize = (p: string) => p.replace(/\/$/, '') || '/';
 const path = normalize(Astro.url.pathname);
-const isActive = (item: (typeof navItems)[number]) => normalize(item.href) === path;
+const isActive = (href: string) => normalize(href) === path;
+// Menu déroulant (« Notre accompagnement ») : au survol ou au clic sur ordinateur, liste en retrait toujours visible sur téléphone.
+const linkClass =
+  'block whitespace-nowrap py-3 font-sans text-[0.95rem] font-semibold uppercase tracking-[0.01em] transition-colors hover:text-gold nav:py-0 nav:text-[0.85rem] wide:text-[0.9rem]';
 ---
 
 <header class="relative z-30 bg-cream">
@@ -28,25 +31,61 @@ const isActive = (item: (typeof navItems)[number]) => normalize(item.href) === p
     <nav
       id="main-nav"
       aria-label="Navigation principale"
-      class="absolute inset-x-0 top-full hidden border-t border-olive/20 bg-cream shadow-lg nav:static nav:block nav:self-start nav:border-0 nav:shadow-none nav:pt-[30px]"
+      class="absolute inset-x-0 top-full hidden border-t border-olive/20 bg-cream shadow-lg nav:pointer-events-none nav:static nav:-ml-[56px] nav:block nav:flex-1 nav:self-start nav:border-0 nav:bg-transparent nav:shadow-none nav:pt-[30px]"
       data-nav
     >
-      <ul class="flex flex-col px-4 py-3 sm:px-6 nav:flex-row nav:items-center nav:gap-[26px] wide:gap-[34px] 2xl:gap-[38px] nav:border-b nav:border-olive-dark/80 nav:px-[9px] nav:pb-[11px] nav:pt-0">
+      <ul class="flex flex-col px-4 py-3 sm:px-6 nav:flex-row nav:items-center nav:justify-end nav:gap-[26px] wide:gap-[34px] 2xl:gap-[38px] nav:border-b nav:border-olive-dark/80 nav:px-[9px] nav:pb-[11px] nav:pt-0">
         {
-          navItems.map((item) => (
-            <li>
-              <a
-                href={item.href}
-                aria-current={isActive(item) ? 'page' : undefined}
-                class:list={[
-                  'block whitespace-nowrap py-3 font-sans text-[0.95rem] font-semibold uppercase tracking-[0.01em] transition-colors hover:text-gold nav:py-0 nav:text-[0.85rem] wide:text-[0.9rem]',
-                  isActive(item) ? 'text-gold' : 'text-olive-dark',
-                ]}
-              >
-                {item.label}
-              </a>
-            </li>
-          ))
+          navItems.map((item) =>
+            item.children ? (
+              <li class="group relative nav:pointer-events-auto" data-submenu>
+                <button
+                  type="button"
+                  aria-expanded="false"
+                  aria-controls="sous-menu-accompagnement"
+                  class:list={[
+                    linkClass,
+                    'flex w-full items-center gap-1.5 text-left nav:w-auto',
+                    item.children.some((c) => isActive(c.href)) ? 'text-gold' : 'text-olive-dark',
+                  ]}
+                  data-submenu-toggle
+                >
+                  {item.label}
+                  <svg class="h-3 w-3 transition-transform nav:group-hover:rotate-180 nav:group-data-[open=true]:rotate-180" viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+                    <path d="M2 4.5l4 4 4-4" />
+                  </svg>
+                </button>
+                <div class="nav:invisible nav:absolute nav:left-1/2 nav:top-full nav:z-40 nav:-translate-x-1/2 nav:pt-4 nav:opacity-0 nav:transition-opacity nav:group-hover:visible nav:group-hover:opacity-100 nav:group-focus-within:visible nav:group-focus-within:opacity-100 nav:group-data-[open=true]:visible nav:group-data-[open=true]:opacity-100">
+                  <ul id="sous-menu-accompagnement" class="border-l border-gold/50 pb-2 pl-4 nav:min-w-[250px] nav:rounded-[12px] nav:border nav:border-olive-dark/10 nav:bg-ivory nav:px-0 nav:py-2 nav:shadow-[0_8px_24px_rgba(84,92,77,0.18)]">
+                    {item.children.map((child) => (
+                      <li>
+                        <a
+                          href={child.href}
+                          aria-current={isActive(child.href) ? 'page' : undefined}
+                          class:list={[
+                            'block py-2 font-sans text-[0.92rem] font-semibold uppercase tracking-[0.01em] transition-colors hover:text-gold nav:px-5 nav:py-2.5 nav:text-[0.85rem] nav:hover:bg-cream',
+                            isActive(child.href) ? 'text-gold' : 'text-olive-dark',
+                          ]}
+                        >
+                          {child.label}
+                        </a>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              </li>
+            ) : (
+              <li class="nav:pointer-events-auto">
+                <a
+                  href={item.href}
+                  aria-current={isActive(item.href) ? 'page' : undefined}
+                  class:list={[linkClass, isActive(item.href) ? 'text-gold' : 'text-olive-dark']}
+                >
+                  {item.label}
+                </a>
+              </li>
+            ),
+          )
         }
       </ul>
     </nav>
@@ -65,6 +104,7 @@ const isActive = (item: (typeof navItems)[number]) => normalize(item.href) === p
       toggle.querySelector('[data-icon-close]')?.classList.toggle('hidden', !open);
     };
     toggle.addEventListener('click', () => setOpen(toggle.getAttribute('aria-expanded') !== 'true'));
+
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
         setOpen(false);
@@ -72,4 +112,24 @@ const isActive = (item: (typeof navItems)[number]) => normalize(item.href) === p
       }
     });
   }
+
+  // Menu déroulant « Notre accompagnement » : ouverture au clic (écrans tactiles, clavier), fermeture en cliquant ailleurs.
+  document.querySelectorAll<HTMLElement>('[data-submenu]').forEach((li) => {
+    const btn = li.querySelector<HTMLButtonElement>('[data-submenu-toggle]');
+    if (!btn) return;
+    const set = (open: boolean) => {
+      li.dataset.open = String(open);
+      btn.setAttribute('aria-expanded', String(open));
+    };
+    btn.addEventListener('click', () => set(li.dataset.open !== 'true'));
+    document.addEventListener('click', (e) => {
+      if (!li.contains(e.target as Node)) set(false);
+    });
+    li.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        set(false);
+        btn.focus();
+      }
+    });
+  });
 </script>
