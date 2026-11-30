@@ -8,7 +8,7 @@ Site de **Maison Clovali**, conciergerie privée à Meyrargues (Provence) : acco
 - [Tailwind CSS 4](https://tailwindcss.com) (plugin Vite)
 - Polices auto-hébergées : Cormorant Garamond et Raleway (`@fontsource`)
 - Formulaire de contact : service [Web3Forms](https://web3forms.com) (offre gratuite, 250 envois/mois), clé dans `src/data/site.ts`
-- Hébergement cible : **Infomaniak** (hébergement web Apache, site statique)
+- Hébergement : **Infomaniak**, offre Starter (Apache, site statique), en ligne sur https://www.maisonclovali.fr depuis le 30/11/2026
 
 ## Démarrage
 
@@ -19,6 +19,7 @@ npm install        # installe les dépendances
 npm run dev        # serveur de développement : http://localhost:4321
 npm run build      # génère le site dans dist/
 npm run preview    # prévisualise le build
+npm run deploy     # build + envoi FTP sur Infomaniak (identifiants dans .env)
 ```
 
 > La clé Web3Forms est renseignée dans `src/data/site.ts` depuis le 30/11/2026 (voir `docs/MODIFICATIONS_30-11-2026.md`).

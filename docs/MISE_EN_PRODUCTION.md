@@ -7,21 +7,48 @@ npm install          # installation
 npm run dev          # développement : http://localhost:4321
 npm run build        # génération du site statique dans dist/
 npm run preview      # prévisualisation du build
+npm run deploy       # build + envoi FTP sur Infomaniak (identifiants dans .env)
 ```
 
-Le site est entièrement statique (`dist/`) ; le formulaire passe par le service Web3Forms (aucun script côté serveur). Hébergement prévu : **Infomaniak** (hébergement web Apache, qui lit le fichier `.htaccess`).
+Le site est entièrement statique (`dist/`) ; le formulaire passe par le service Web3Forms (aucun script côté serveur). Hébergement : **Infomaniak, offre Starter** (gratuite avec le domaine `maisonclovali.fr`, serveur Apache qui lit le fichier `.htaccess`).
 
-## Mise en ligne chez Infomaniak
+## Mise en ligne chez Infomaniak — EN LIGNE depuis le 30/11/2026
 
-1. `npm run build`.
-2. Se connecter en FTP/SFTP à l'hébergement (identifiants dans le Manager Infomaniak, rubrique de l'hébergement web), par exemple avec FileZilla.
-3. Envoyer **tout le contenu** du dossier `dist/` dans le dossier racine du site, **y compris le fichier caché `.htaccess`** (dans FileZilla : Serveur > Forcer l'affichage des fichiers cachés).
-4. Activer le certificat **SSL** (Let's Encrypt) du domaine dans le Manager. Une fois `https://www.maisonclovali.fr` fonctionnel, dans `public/.htaccess` : décommenter les 3 redirections de la section « HTTPS et www » (http → https, sans www → www, ajout du / final), rebuild et renvoyer le fichier. Après quelques jours sans problème, activer aussi la ligne `Strict-Transport-Security` (HSTS).
-5. Envoyer un message de test depuis `/contact/` et vérifier la réception.
+Site publié sur **https://www.maisonclovali.fr** (première mise en ligne le 30/11/2026).
 
-> Les libellés exacts du Manager Infomaniak sont à vérifier lors de la première mise en ligne.
+### Déployer une modification
 
-À chaque modification du site : relancer `npm run build` et renvoyer le contenu de `dist/`.
+```bash
+npm run deploy               # construit le site puis envoie dist/ en FTP
+npm run deploy -- --no-build # envoie dist/ tel quel
+```
+
+Le script `scripts/deploy.sh` lit les identifiants dans le fichier **`.env`** à la racine du projet (jamais versionné, `chmod 600`) :
+
+```
+FTP_HOST=h2park-8d750cc5.infomaniak.ch
+FTP_USER=…            # compte FTP créé dans le Manager (hébergement Starter > FTP)
+FTP_PASSWORD=…
+FTP_DIR=/             # la racine FTP du Starter est la racine du site
+```
+
+### Particularités de l'hébergement Starter (constatées le 30/11/2026)
+
+- **FTP simple uniquement** : le serveur (Pure-FTPd) refuse le chiffrement (`AUTH TLS` → 500), le SFTP et le FTPS sur le port 990 ne fonctionnent pas. Choix assumé pour ce site vitrine ; en cas de doute, changer le mot de passe FTP dans le Manager. L'offre payante Hébergement Web propose SSH/SFTP.
+- **Transferts lents et instables** : le mode passif étendu (EPSV) bloque, et environ une connexion de données sur deux n'aboutit pas. Le script désactive EPSV et réessaie automatiquement. La première mise en ligne complète (174 fichiers) a pris environ une heure ; les envois suivants sont aussi longs car tous les fichiers sont renvoyés.
+- **Fichiers supprimés** : le script ajoute et remplace mais **n'efface pas** les fichiers retirés du site ; les supprimer à la main (FileZilla, en FTP simple) si besoin.
+- **Vérification après envoi** : comparer chaque fichier de `dist/` avec sa version en ligne (somme MD5 via `curl https://www.maisonclovali.fr/<fichier>`) ; renvoyer ceux qui diffèrent.
+- **Espace** : environ 10 Mo annoncés par des sources tierces ; le site en fait 4,4 Mo. Les polices (`_astro/`, environ 2 Mo) pourraient être réduites au seul jeu latin.
+
+### HTTPS
+
+- Certificat SSL déjà actif sur `maisonclovali.fr` et `www.maisonclovali.fr`.
+- Redirections **activées le 30/11/2026** dans `public/.htaccess` : http → https, sans www → www, ajout du / final. Les anciennes adresses redirigent directement vers `https://www.maisonclovali.fr/…`. Testé : une seule redirection, pas de boucle.
+- **Reste à faire** : après quelques jours sans problème, activer la ligne `Strict-Transport-Security` (HSTS) dans `public/.htaccess` et redéployer.
+
+### À vérifier
+
+- Envoyer un message de test depuis `/contact/` et vérifier la réception sur contact@maisonclovali.fr (penser aux spams).
 
 ## À configurer
 

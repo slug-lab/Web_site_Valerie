@@ -26,26 +26,25 @@ AddCharset UTF-8 .html .css .js .xml .txt
 </IfModule>
 
 # ---------------------------------------------------------------------------
-# HTTPS et www — À ACTIVER une fois le certificat SSL (Let's Encrypt) actif sur le domaine
-# (Manager Infomaniak > domaine > Certificats SSL), en retirant les « # » des lignes RewriteCond/RewriteRule.
+# HTTPS et www — ACTIVÉ le 30/11/2026 (certificat SSL Infomaniak actif sur maisonclovali.fr et www).
 # Méthode recommandée par Infomaniak (FAQ n° 1961) : on teste %{HTTPS} ET l'en-tête X-Forwarded-Proto,
 # ce qui évite la boucle de redirection derrière le proxy d'Infomaniak.
 # Domaine : doit correspondre à `site` dans astro.config.mjs.
 # ---------------------------------------------------------------------------
 <IfModule mod_rewrite.c>
   # 1. http://… → https://www.maisonclovali.fr/… (en une seule redirection)
-  # RewriteCond %{HTTPS} !=on
-  # RewriteCond %{HTTP:X-Forwarded-Proto} !=https
-  # RewriteRule ^ https://www.maisonclovali.fr%{REQUEST_URI} [R=301,L,NE]
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+  RewriteRule ^ https://www.maisonclovali.fr%{REQUEST_URI} [R=301,L,NE]
 
   # 2. https://maisonclovali.fr/… → https://www.maisonclovali.fr/…
-  # RewriteCond %{HTTP_HOST} !^www\. [NC]
-  # RewriteRule ^ https://www.maisonclovali.fr%{REQUEST_URI} [R=301,L,NE]
+  RewriteCond %{HTTP_HOST} !^www\. [NC]
+  RewriteRule ^ https://www.maisonclovali.fr%{REQUEST_URI} [R=301,L,NE]
 
   # 3. /contact → /contact/ directement en https (la redirection automatique d'Apache
   #    peut renvoyer vers http:// derrière un proxy)
-  # RewriteCond %{REQUEST_FILENAME} -d
-  # RewriteRule ^(.*[^/])$ https://www.maisonclovali.fr/$1/ [R=301,L]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^(.*[^/])$ https://www.maisonclovali.fr/$1/ [R=301,L]
 </IfModule>
 
 # ---------------------------------------------------------------------------
@@ -53,11 +52,11 @@ AddCharset UTF-8 .html .css .js .xml .txt
 # ---------------------------------------------------------------------------
 <IfModule mod_rewrite.c>
   # 30/11/2026 : page Prestations & tarifs supprimée, prestations intégrées à la page Location saisonnière.
-  RewriteRule ^formules-et-tarifs/?$ /location-saisonniere/#prestations [R=301,L,NE]
-  RewriteRule ^prestations-et-tarifs/?$ /location-saisonniere/#prestations [R=301,L,NE]
+  RewriteRule ^formules-et-tarifs/?$ https://www.maisonclovali.fr/location-saisonniere/#prestations [R=301,L,NE]
+  RewriteRule ^prestations-et-tarifs/?$ https://www.maisonclovali.fr/location-saisonniere/#prestations [R=301,L,NE]
   # 30/11/2026 : l'ancienne page Notre accompagnement est supprimée, ses adresses renvoient vers Résidences secondaires.
-  RewriteRule ^nos-engagements/?$ /residences-secondaires/ [R=301,L]
-  RewriteRule ^notre-accompagnement/?$ /residences-secondaires/ [R=301,L]
+  RewriteRule ^nos-engagements/?$ https://www.maisonclovali.fr/residences-secondaires/ [R=301,L]
+  RewriteRule ^notre-accompagnement/?$ https://www.maisonclovali.fr/residences-secondaires/ [R=301,L]
 </IfModule>
 
 # ---------------------------------------------------------------------------
